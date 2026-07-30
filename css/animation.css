@@ -1,0 +1,211 @@
+/* ==================================================
+   ANIMATION DESIGN SYSTEM
+   ================================================== */
+
+@keyframes elegantReveal {
+    0% {
+        opacity: 0;
+        transform: translateY(20px) scale(0.97);
+        filter: blur(12px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+    }
+}
+
+@keyframes heartBeatCinematic {
+    0% { transform: scale(1); filter: drop-shadow(0 0 10px rgba(255, 143, 163, 0.4)); }
+    15% { transform: scale(1.18); filter: drop-shadow(0 0 28px rgba(255, 77, 109, 0.8)); }
+    30% { transform: scale(1); filter: drop-shadow(0 0 10px rgba(255, 143, 163, 0.4)); }
+    45% { transform: scale(1.18); filter: drop-shadow(0 0 28px rgba(255, 77, 109, 0.8)); }
+    75% { transform: scale(1); filter: drop-shadow(0 0 10px rgba(255, 143, 163, 0.4)); }
+}
+
+@keyframes smoothPulse {
+    0% { transform: translate(-50%, -50%) scale(0.85); opacity: 0.8; }
+    50% { opacity: 0.4; }
+    100% { transform: translate(-50%, -50%) scale(2.6); opacity: 0; }
+}
+
+@keyframes slowZoom {
+    0% { transform: scale(1.02); }
+    100% { transform: scale(1.14); }
+}
+
+@keyframes floatParticleCinematic {
+    0% {
+        transform: translateY(0) rotate(0deg) scale(0.8);
+        opacity: 0;
+        filter: blur(6px);
+    }
+    20% {
+        opacity: 0.85;
+        filter: blur(0px);
+    }
+    80% {
+        opacity: 0.85;
+        filter: blur(0px);
+    }
+    100% {
+        transform: translateY(-120vh) rotate(220deg) scale(0.5);
+        opacity: 0;
+        filter: blur(6px);
+    }
+}
+
+@keyframes driftDust {
+    0% {
+        transform: translate(0, 0) scale(0.6);
+        opacity: 0;
+    }
+    25% {
+        opacity: 0.6;
+    }
+    75% {
+        opacity: 0.6;
+    }
+    100% {
+        transform: translate(120px, -180px) scale(1.2);
+        opacity: 0;
+    }
+}
+
+.floating-element {
+    position: absolute;
+    pointer-events: none;
+    will-change: transform, opacity;
+}
+
+.particle-heart {
+    color: rgba(255, 143, 163, 0.85);
+    font-size: 1.2rem;
+    filter: drop-shadow(0 0 10px rgba(255, 77, 109, 0.6));
+    animation: floatParticleCinematic ease-in-out forwards;
+}
+
+.particle-glow {
+    background: radial-gradient(circle, rgba(255, 230, 235, 0.95) 0%, rgba(255, 182, 193, 0.4) 50%, transparent 70%);
+    border-radius: 50%;
+    animation: floatParticleCinematic ease-in-out forwards;
+    mix-blend-mode: screen;
+}
+
+.particle-dust {
+    background: #ffffff;
+    border-radius: 50%;
+    box-shadow: 0 0 12px 3px rgba(255, 255, 255, 0.9);
+    animation: driftDust ease-in-out forwards;
+    filter: blur(0.5px);
+    mix-blend-mode: screen;
+}
+
+/* Burst Light Particle */
+.particle-burst-light {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    border-radius: 50%;
+    background: radial-gradient(circle, #ffffff 0%, #ff8fa3 60%, transparent 100%);
+    box-shadow: 0 0 18px #ff8fa3, 0 0 30px #ffffff;
+    pointer-events: none;
+    z-index: 15;
+    animation: burstLight 2.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes burstLight {
+    0% {
+        transform: translate(-50%, -50%) scale(0.2);
+        opacity: 1;
+        filter: blur(0px);
+    }
+    100% {
+        transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(1.6);
+        opacity: 0;
+        filter: blur(8px);
+    }
+}
+
+/* Butterfly */
+.butterfly-element {
+    position: absolute;
+    width: 26px;
+    height: 26px;
+    pointer-events: none;
+    z-index: 20;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: butterflyFly 5.5s cubic-bezier(0.35, 0, 0.25, 1) forwards;
+}
+
+.butterfly-wing {
+    width: 13px;
+    height: 20px;
+    background: linear-gradient(135deg, #ffffff 0%, #ff8fa3 65%, #ff4d6d 100%);
+    border-radius: 50% 50% 10% 50%;
+    box-shadow: 0 0 10px rgba(255, 143, 163, 0.85);
+}
+
+.wing-left {
+    transform-origin: right center;
+    animation: wingFlapLeft 0.28s infinite ease-in-out;
+}
+
+.wing-right {
+    transform-origin: left center;
+    transform: scaleX(-1);
+    animation: wingFlapRight 0.28s infinite ease-in-out;
+}
+
+@keyframes wingFlapLeft {
+    0%, 100% { transform: rotateY(0deg); }
+    50% { transform: rotateY(72deg); }
+}
+
+@keyframes wingFlapRight {
+    0%, 100% { transform: scaleX(-1) rotateY(0deg); }
+    50% { transform: scaleX(-1) rotateY(72deg); }
+}
+
+@keyframes butterflyFly {
+    0% {
+        transform: translate(0, 0) scale(0.4) rotate(-12deg);
+        opacity: 0;
+    }
+    15% { opacity: 1; }
+    85% { opacity: 1; }
+    100% {
+        transform: translate(160px, -200px) scale(1.25) rotate(22deg);
+        opacity: 0;
+    }
+}
+
+/* Falling Petals */
+.falling-petal {
+    position: absolute;
+    top: -5%;
+    width: 15px;
+    height: 22px;
+    background: linear-gradient(135deg, #ffffff 0%, #ffccd5 100%);
+    border-radius: 50% 10% 50% 50%;
+    box-shadow: 0 3px 8px rgba(255, 143, 163, 0.35);
+    pointer-events: none;
+    z-index: 12;
+    animation: petalFall linear forwards;
+    will-change: transform;
+}
+
+@keyframes petalFall {
+    0% {
+        transform: translateY(0) rotate(0deg) scale(0.85);
+        opacity: 0;
+    }
+    15% { opacity: 0.95; }
+    85% { opacity: 0.95; }
+    100% {
+        transform: translateY(112vh) rotate(380deg) scale(1.12);
+        opacity: 0;
+    }
+}

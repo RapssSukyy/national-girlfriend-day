@@ -1,0 +1,270 @@
+/* ==================================================
+   SECRET LETTER SECTION STYLES
+   ================================================== */
+
+.letter-section {
+    position: relative;
+    width: 100vw;
+    min-height: 100vh;
+    background: radial-gradient(circle at center, #fff0f3 0%, #ffffff 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 90px 20px;
+    z-index: 500;
+}
+
+.envelope-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 560px;
+    height: 350px;
+    background: #ffffff;
+    border-radius: 24px;
+    box-shadow: 0 30px 70px rgba(255, 143, 163, 0.28), var(--glass-inner-glow);
+    cursor: pointer;
+    perspective: 1200px;
+    transition: transform 0.8s var(--ease-spring), box-shadow 0.8s var(--ease-out-expo);
+    border: 1.5px solid rgba(255, 143, 163, 0.35);
+    overflow: hidden;
+    will-change: transform;
+}
+
+.envelope-wrapper:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 40px 85px rgba(255, 143, 163, 0.38);
+}
+
+.envelope-front {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #ffffff 0%, #fff0f3 100%);
+    z-index: 2;
+    transition: opacity 1.2s var(--ease-out-expo), transform 1.2s var(--ease-spring);
+    box-shadow: inset 0 -10px 30px rgba(255, 182, 193, 0.15);
+}
+
+.envelope-wrapper.open .envelope-front {
+    opacity: 0;
+    transform: scale(0.95);
+    pointer-events: none;
+}
+
+.envelope-seal {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ff8fa3 0%, #ff4d6d 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #ffffff;
+    font-size: 1.9rem;
+    box-shadow: 0 12px 30px rgba(255, 77, 109, 0.45);
+    margin-bottom: 22px;
+    animation: heartBeatCinematic 3s infinite ease-in-out;
+}
+
+.envelope-hint {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.86rem;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+}
+
+/* Letter Paper inside Envelope */
+.letter-paper {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #ffffff;
+    border-radius: 24px;
+    padding: 45px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    opacity: 0;
+    transform: translateY(35px);
+    transition: opacity 1.4s var(--ease-out-expo) 0.3s, transform 1.4s var(--ease-spring) 0.3s;
+    overflow-y: auto;
+}
+
+.envelope-wrapper.open .letter-paper {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.letter-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.9rem;
+    font-weight: 400;
+    color: var(--text-dark);
+    margin-bottom: 22px;
+}
+
+.letter-content {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.18rem;
+    line-height: 1.85;
+    color: #2c2830;
+    font-style: italic;
+    min-height: 140px;
+}
+
+.type-cursor {
+    display: inline-block;
+    width: 2px;
+    height: 1.1em;
+    background-color: var(--primary-rose);
+    margin-left: 2px;
+    vertical-align: middle;
+    animation: cursorBlink 0.8s infinite;
+}
+
+@keyframes cursorBlink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+.letter-footer {
+    text-align: right;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    color: var(--primary-rose);
+    margin-top: 22px;
+}
+
+/* Easter Egg Modal */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(15, 12, 18, 0.7);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    z-index: 99999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.8s var(--ease-out-expo);
+}
+
+.modal-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.modal-card {
+    background: #ffffff;
+    border-radius: 28px;
+    padding: 35px;
+    max-width: 500px;
+    width: 90%;
+    text-align: center;
+    box-shadow: 0 35px 80px rgba(0, 0, 0, 0.35);
+    transform: scale(0.9) translateY(20px);
+    transition: transform 0.8s var(--ease-spring);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+}
+
+.modal-overlay.active .modal-card {
+    transform: scale(1) translateY(0);
+}
+
+.modal-img {
+    width: 100%;
+    height: 290px;
+    border-radius: 20px;
+    object-fit: cover;
+    margin-bottom: 22px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+}
+
+.modal-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.7rem;
+    margin-bottom: 12px;
+    color: var(--text-dark);
+}
+
+.modal-desc {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.96rem;
+    color: var(--text-muted);
+    margin-bottom: 24px;
+    line-height: 1.6;
+}
+
+.close-modal-btn {
+    padding: 14px 34px;
+    border-radius: 30px;
+    background: linear-gradient(135deg, #ff8fa3 0%, #ff4d6d 100%);
+    color: #ffffff;
+    border: none;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    box-shadow: 0 10px 25px rgba(255, 77, 109, 0.4);
+    transition: transform 0.4s var(--ease-spring);
+}
+
+.close-modal-btn:hover {
+    transform: scale(1.05);
+}
+
+/* Audio Floating Toggle Button */
+.music-toggle-btn {
+    position: fixed;
+    top: 28px;
+    right: 28px;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    box-shadow: 0 12px 30px rgba(255, 143, 163, 0.3), var(--glass-inner-glow);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    z-index: 10000;
+    transition: transform 0.5s var(--ease-spring), box-shadow 0.5s var(--ease-out-expo);
+}
+
+.music-toggle-btn:hover {
+    transform: scale(1.12);
+    box-shadow: 0 18px 40px rgba(255, 143, 163, 0.45);
+}
+
+.music-icon {
+    font-size: 1.25rem;
+    color: var(--primary-rose);
+    animation: spinSlow 9s linear infinite;
+}
+
+.music-toggle-btn.paused .music-icon {
+    animation-play-state: paused;
+    opacity: 0.55;
+}
+
+@keyframes spinSlow {
+    100% { transform: rotate(360deg); }
+}

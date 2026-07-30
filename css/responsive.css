@@ -1,0 +1,118 @@
+/* Tablet */
+@media screen and (max-width: 1024px) {
+    .hero-title {
+        font-size: 3.2rem;
+    }
+    
+    .intro-text {
+        font-size: 2.2rem;
+    }
+    
+    .text-1 { font-size: 2.6rem; }
+    .text-2 { font-size: 3.2rem; }
+    .text-3 { font-size: 1.8rem; }
+
+    .gallery-img-wrapper {
+        width: 90%;
+        height: 65vh;
+    }
+}
+
+/* Mobile Priority (Android & iOS) */
+@media screen and (max-width: 768px) {
+    .btn-premium {
+        padding: 15px 36px;
+        font-size: 0.85rem;
+        letter-spacing: 0.22em;
+    }
+
+    .hero-content {
+        padding: 40px 24px;
+        width: 92%;
+        border-radius: 26px;
+    }
+
+    .hero-title {
+        font-size: 2.4rem;
+    }
+
+    .hero-subtitle {
+        font-size: 0.95rem;
+        letter-spacing: 0.18em;
+    }
+
+    .intro-text {
+        font-size: 1.8rem;
+    }
+
+    .text-1 { font-size: 2.2rem; }
+    .text-2 { font-size: 2.5rem; }
+    .text-3 { font-size: 1.35rem; }
+
+    .flower {
+        width: 190px;
+        height: 190px;
+    }
+
+    .flower-message {
+        font-size: 1.7rem;
+        padding: 0 20px;
+    }
+
+    .gallery-item {
+        padding: 24px 16px;
+    }
+
+    .gallery-img-wrapper {
+        width: 96%;
+        height: 58vh;
+        border-radius: 20px;
+    }
+
+    .gallery-caption {
+        font-size: 1.15rem;
+        margin-top: 24px;
+        padding: 0 16px;
+    }
+
+    .games-section {
+        padding: 60px 16px;
+    }
+
+    .games-title {
+        font-size: 2.2rem;
+    }
+
+    .game-card-wrapper {
+        padding: 24px 16px;
+        border-radius: 22px;
+    }
+
+    .memory-grid {
+        gap: 10px;
+    }
+
+    .envelope-wrapper {
+        height: 320px;
+    }
+
+    .letter-paper {
+        padding: 30px 22px;
+    }
+
+    .letter-title {
+        font-size: 1.5rem;
+    }
+
+    .letter-content {
+        font-size: 1.05rem;
+        line-height: 1.7;
+    }
+
+    .music-toggle-btn {
+        top: 20px;
+        right: 20px;
+        width: 46px;
+        height: 46px;
+    }
+}

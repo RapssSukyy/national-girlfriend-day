@@ -1,0 +1,234 @@
+/* ==================================================
+   GAMES SECTION STYLES
+   ================================================== */
+
+.games-section {
+    position: relative;
+    width: 100vw;
+    min-height: 100vh;
+    background: radial-gradient(circle at center, #ffffff 0%, #fff0f5 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 90px 20px;
+    z-index: 400;
+}
+
+.games-header {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.games-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.9rem;
+    font-weight: 400;
+    color: var(--text-dark);
+    margin-bottom: 12px;
+}
+
+.games-subtitle {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.88rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+}
+
+/* Tabs Navigation */
+.games-tabs {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 42px;
+}
+
+.tab-btn {
+    padding: 13px 30px;
+    font-size: 0.84rem;
+    font-family: 'Inter', sans-serif;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    background: rgba(255, 255, 255, 0.5);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-radius: 30px;
+    cursor: pointer;
+    color: var(--text-muted);
+    transition: all 0.5s var(--ease-spring);
+    box-shadow: var(--shadow-soft), var(--glass-inner-glow);
+}
+
+.tab-btn.active, .tab-btn:hover {
+    background: #ff8fa3;
+    color: #ffffff;
+    border-color: #ff8fa3;
+    box-shadow: 0 12px 30px rgba(255, 143, 163, 0.45);
+    transform: translateY(-2px);
+}
+
+/* Game Containers */
+.game-card-wrapper {
+    width: 100%;
+    max-width: 740px;
+    background: rgba(255, 255, 255, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+    border-radius: 28px;
+    padding: 40px;
+    box-shadow: 0 25px 55px rgba(255, 143, 163, 0.18), var(--glass-inner-glow);
+}
+
+.game-panel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.game-panel.hidden {
+    display: none !important;
+}
+
+/* Game 1: Memory Match Grid */
+.memory-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    width: 100%;
+    max-width: 500px;
+    margin-top: 20px;
+}
+
+.memory-card {
+    aspect-ratio: 1;
+    perspective: 1000px;
+    cursor: pointer;
+}
+
+.memory-card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 18px;
+    transform-style: preserve-3d;
+    transition: transform 0.7s var(--ease-spring);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.07);
+    will-change: transform;
+}
+
+.memory-card:hover .memory-card-inner {
+    transform: scale(1.05);
+}
+
+.memory-card.flipped .memory-card-inner {
+    transform: rotateY(180deg) scale(1.02);
+}
+
+.memory-card.matched .memory-card-inner {
+    transform: rotateY(180deg) scale(1.02);
+    box-shadow: 0 0 30px rgba(255, 143, 163, 0.85);
+    border-radius: 18px;
+}
+
+.memory-card-front, .memory-card-back {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 18px;
+    backface-visibility: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.memory-card-front {
+    background: linear-gradient(135deg, #ffffff 0%, #fff0f3 100%);
+    border: 1.5px solid rgba(255, 143, 163, 0.45);
+    font-size: 1.6rem;
+    color: var(--primary-rose);
+    box-shadow: var(--glass-inner-glow);
+}
+
+.memory-card-back {
+    background: #ffffff;
+    border: 2px solid #ff8fa3;
+    transform: rotateY(180deg);
+    overflow: hidden;
+}
+
+.memory-card-back img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Game 2: Catch Hearts Canvas */
+.catch-hearts-container {
+    position: relative;
+    width: 100%;
+    height: 390px;
+    background: linear-gradient(180deg, #ffffff 0%, #fff0f3 100%);
+    border-radius: 22px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 143, 163, 0.35);
+    cursor: crosshair;
+    box-shadow: var(--glass-inner-glow);
+}
+
+.game-score-board {
+    margin-bottom: 22px;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.45rem;
+    color: var(--text-dark);
+    transition: transform 0.3s var(--ease-spring);
+}
+
+.game-score-board.bounce {
+    transform: scale(1.15);
+}
+
+.falling-heart-target {
+    position: absolute;
+    font-size: 2.1rem;
+    user-select: none;
+    cursor: pointer;
+    animation: heartFall linear forwards;
+    filter: drop-shadow(0 5px 12px rgba(255, 77, 109, 0.5));
+    transition: transform 0.2s var(--ease-out-expo), opacity 0.2s var(--ease-out-expo);
+    will-change: transform;
+}
+
+@keyframes heartFall {
+    0% { transform: translateY(-50px) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(430px) rotate(360deg); opacity: 0.25; }
+}
+
+.game-win-msg {
+    margin-top: 26px;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.35rem;
+    font-style: italic;
+    color: var(--primary-rose);
+    text-align: center;
+    transition: opacity 0.5s var(--ease-out-expo);
+}
+
+/* Sparkle Particle on Match/Click */
+.sparkle-particle {
+    position: absolute;
+    pointer-events: none;
+    border-radius: 50%;
+    background: radial-gradient(circle, #ffffff 0%, #ff8fa3 100%);
+    box-shadow: 0 0 10px #ff8fa3;
+    animation: sparklePop 0.8s var(--ease-out-expo) forwards;
+    z-index: 100;
+}
+
+@keyframes sparklePop {
+    0% { transform: translate(-50%, -50%) scale(0.2); opacity: 1; }
+    100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.4); opacity: 0; }
+}

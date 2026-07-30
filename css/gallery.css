@@ -1,0 +1,320 @@
+/* BLOOMING FLOWER SECTION */
+.flower-section {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: radial-gradient(circle at center, #ffffff 0%, #fff0f3 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 200;
+    transition: opacity 2.2s var(--ease-cinematic), filter 2.2s var(--ease-cinematic), transform 2.2s var(--ease-cinematic);
+}
+
+.flower-section.hidden {
+    display: none !important;
+}
+
+.flower-section.fade-in {
+    opacity: 0;
+    filter: blur(25px);
+}
+
+.flower-section.active {
+    opacity: 1;
+    filter: blur(0);
+}
+
+.flower-particles-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 5;
+    overflow: hidden;
+}
+
+.flower-container {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    transition: transform 3.5s var(--ease-cinematic);
+    will-change: transform;
+}
+
+.flower-container.zoomed {
+    transform: scale(1.18);
+}
+
+.flower {
+    position: relative;
+    width: 230px;
+    height: 230px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: transform 1s var(--ease-spring), filter 1s var(--ease-out-expo);
+    filter: drop-shadow(0 20px 40px rgba(255, 143, 163, 0.45));
+    will-change: transform, filter;
+}
+
+.flower:hover {
+    transform: scale(1.08);
+    filter: drop-shadow(0 25px 55px rgba(255, 77, 109, 0.65));
+}
+
+.flower.blooming {
+    transform: scale(1.36);
+    cursor: default;
+}
+
+.petals-outer, .petals-inner {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.petal {
+    position: absolute;
+    background: linear-gradient(180deg, #ffffff 0%, #fff0f3 70%, #ffc2d1 100%);
+    border-radius: 50% 50% 50% 50% / 70% 70% 30% 30%;
+    box-shadow: 0 6px 22px rgba(255, 143, 163, 0.28), inset 0 -6px 18px rgba(255, 230, 235, 0.9);
+    transform-origin: bottom center;
+    transition: transform 2.8s var(--ease-spring), opacity 2.8s var(--ease-out-expo), filter 2.8s var(--ease-out-expo);
+    border: 1px solid rgba(255, 255, 255, 0.95);
+    will-change: transform;
+}
+
+/* Bud state */
+.petals-outer .petal {
+    width: 68px;
+    height: 115px;
+    bottom: 58px;
+    transform: rotate(0deg) scale(0.85) rotateX(15deg);
+    opacity: 0.95;
+}
+
+.petals-inner .petal {
+    width: 50px;
+    height: 90px;
+    bottom: 68px;
+    transform: rotate(0deg) scale(0.85) rotateX(10deg);
+    opacity: 1;
+}
+
+.outer-1 { transform: rotate(0deg) scale(0.85) rotateX(15deg); z-index: 5; }
+.outer-2 { transform: rotate(72deg) scale(0.85) rotateX(15deg); z-index: 4; }
+.outer-3 { transform: rotate(144deg) scale(0.85) rotateX(15deg); z-index: 3; }
+.outer-4 { transform: rotate(216deg) scale(0.85) rotateX(15deg); z-index: 2; }
+.outer-5 { transform: rotate(288deg) scale(0.85) rotateX(15deg); z-index: 1; }
+
+.inner-1 { transform: rotate(36deg) scale(0.85) rotateX(10deg); z-index: 10; }
+.inner-2 { transform: rotate(108deg) scale(0.85) rotateX(10deg); z-index: 9; }
+.inner-3 { transform: rotate(180deg) scale(0.85) rotateX(10deg); z-index: 8; }
+.inner-4 { transform: rotate(252deg) scale(0.85) rotateX(10deg); z-index: 7; }
+.inner-5 { transform: rotate(324deg) scale(0.85) rotateX(10deg); z-index: 6; }
+
+/* Blooming state */
+.flower.blooming .petals-outer .outer-1 { transform: rotate(0deg) translateY(14px) rotateX(68deg) scale(1.15); transition-delay: 0.1s; }
+.flower.blooming .petals-outer .outer-2 { transform: rotate(72deg) translateY(14px) rotateX(68deg) scale(1.15); transition-delay: 0.3s; }
+.flower.blooming .petals-outer .outer-3 { transform: rotate(144deg) translateY(14px) rotateX(68deg) scale(1.15); transition-delay: 0.5s; }
+.flower.blooming .petals-outer .outer-4 { transform: rotate(216deg) translateY(14px) rotateX(68deg) scale(1.15); transition-delay: 0.7s; }
+.flower.blooming .petals-outer .outer-5 { transform: rotate(288deg) translateY(14px) rotateX(68deg) scale(1.15); transition-delay: 0.9s; }
+
+.flower.blooming .petals-inner .inner-1 { transform: rotate(36deg) translateY(7px) rotateX(48deg) scale(1.05); transition-delay: 1.2s; }
+.flower.blooming .petals-inner .inner-2 { transform: rotate(108deg) translateY(7px) rotateX(48deg) scale(1.05); transition-delay: 1.4s; }
+.flower.blooming .petals-inner .inner-3 { transform: rotate(180deg) translateY(7px) rotateX(48deg) scale(1.05); transition-delay: 1.6s; }
+.flower.blooming .petals-inner .inner-4 { transform: rotate(252deg) translateY(7px) rotateX(48deg) scale(1.05); transition-delay: 1.8s; }
+.flower.blooming .petals-inner .inner-5 { transform: rotate(324deg) translateY(7px) rotateX(48deg) scale(1.05); transition-delay: 2.0s; }
+
+.flower-center {
+    position: absolute;
+    width: 36px;
+    height: 36px;
+    background: radial-gradient(circle, #ffffff 0%, #ff8fa3 70%, #ff4d6d 100%);
+    border-radius: 50%;
+    bottom: 62px;
+    opacity: 0;
+    box-shadow: 0 0 25px #ff8fa3;
+    transition: opacity 2s var(--ease-out-expo) 2.2s, transform 2s var(--ease-spring) 2.2s;
+    transform: scale(0.5);
+    z-index: 15;
+}
+
+.flower.blooming .flower-center {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.flower-instruction {
+    margin-top: 45px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 400;
+    font-size: 0.82rem;
+    letter-spacing: 0.38em;
+    text-transform: uppercase;
+    color: #999;
+    animation: smoothPulse 2.5s infinite var(--ease-smooth);
+    transition: opacity 0.8s var(--ease-out-expo);
+}
+
+.flower-message-container {
+    margin-top: 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+    z-index: 10;
+}
+
+.flower-message {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.3rem;
+    font-style: italic;
+    color: var(--text-dark);
+    text-align: center;
+    opacity: 0;
+    filter: blur(18px);
+    transform: translateY(22px);
+    transition: opacity 2.2s var(--ease-out-expo), filter 2.2s var(--ease-out-expo), transform 2.2s var(--ease-spring);
+    letter-spacing: 0.03em;
+}
+
+.flower-message.active {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0);
+}
+
+.btn-continue {
+    opacity: 0;
+    filter: blur(12px);
+    transform: translateY(20px);
+    transition: opacity 1.8s var(--ease-out-expo), filter 1.8s var(--ease-out-expo), transform 1.8s var(--ease-spring);
+    padding: 15px 42px;
+    font-size: 0.84rem;
+}
+
+.btn-continue.active {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0);
+}
+
+/* MUSEUM SECTION & GALLERY CARDS */
+.museum-section {
+    position: relative;
+    width: 100vw;
+    background: var(--bg-white);
+    z-index: 300;
+    padding: 0;
+    margin: 0;
+}
+
+.museum-header {
+    width: 100%;
+    padding: 80px 0 30px 0;
+    text-align: center;
+}
+
+.museum-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    color: var(--text-dark);
+    opacity: 0;
+    transform: translateY(20px);
+    animation: elegantReveal 1.6s var(--ease-out-expo) forwards;
+}
+
+.museum-container {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.gallery-item {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    padding: 40px;
+    scroll-snap-align: start;
+    perspective: 1200px;
+}
+
+.gallery-img-wrapper {
+    width: 85%;
+    max-width: 950px;
+    height: 68vh;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 30px 65px -15px rgba(0,0,0,0.14), 0 0 40px rgba(255, 143, 163, 0.25);
+    transform: translateY(60px) scale(0.94);
+    opacity: 0;
+    filter: blur(22px);
+    transition: transform 2.2s var(--ease-spring), opacity 2.2s var(--ease-out-expo), filter 2.2s var(--ease-out-expo), box-shadow 0.6s var(--ease-out-expo);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    will-change: transform, opacity, filter;
+}
+
+.gallery-item:hover .gallery-img-wrapper {
+    box-shadow: 0 40px 80px -15px rgba(0,0,0,0.2), 0 0 50px rgba(255, 143, 163, 0.4);
+}
+
+.gallery-item.active .gallery-img-wrapper {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+    filter: blur(0);
+}
+
+.gallery-img {
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    transform: scale(1.14);
+    transition: transform 10s cubic-bezier(0.25, 1, 0.35, 1);
+    will-change: transform;
+}
+
+.gallery-item.active .gallery-img {
+    transform: scale(1.04);
+}
+
+.gallery-caption {
+    margin-top: 32px;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: 1.35rem;
+    letter-spacing: 0.06em;
+    color: #2c2830;
+    text-align: center;
+    opacity: 0;
+    transform: translateY(22px);
+    filter: blur(12px);
+    transition: transform 1.8s var(--ease-spring) 0.3s, opacity 1.8s var(--ease-out-expo) 0.3s, filter 1.8s var(--ease-out-expo) 0.3s;
+}
+
+.gallery-item.active .gallery-caption {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+}

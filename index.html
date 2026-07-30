@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>National Girlfriend Day — A Digital Journey</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <!-- CSS Stylesheets -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animation.css">
+    <link rel="stylesheet" href="css/intro.css">
+    <link rel="stylesheet" href="css/gallery.css">
+    <link rel="stylesheet" href="css/games.css">
+    <link rel="stylesheet" href="css/letter.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+    <!-- BACKGROUND GRAIN -->
+    <div id="noise-overlay" class="noise-overlay"></div>
+
+    <!-- FLOATING MUSIC TOGGLE BUTTON -->
+    <div id="music-toggle" class="music-toggle-btn paused" title="Toggle Ambient Music">
+        <div class="music-icon">🎵</div>
+    </div>
+
+    <!-- LOADING SCREEN -->
+    <div id="loading-screen" class="loading-screen">
+        <div class="loading-content">
+            <div class="pulse-ring"></div>
+            <div class="love-logo">♥</div>
+            <div class="loading-text">National Girlfriend Day</div>
+        </div>
+    </div>
+
+    <!-- INTRO SECTION -->
+    <div id="intro-screen" class="intro-screen hidden">
+        <div class="intro-sequence">
+            <div class="intro-text text-1">1 August</div>
+            <div class="intro-text text-2">National Girlfriend Day</div>
+            <div class="intro-text text-3">for someone who unknowingly became my favorite person.</div>
+        </div>
+    </div>
+
+    <!-- MAIN HERO SECTION -->
+    <main id="main-content" class="main-content hidden">
+        <section class="hero" id="hero-section">
+            <div class="hero-bg">
+                <div class="hero-image" style="background-image: url('assets/photos/hero.jpg');"></div>
+                <div class="hero-overlay"></div>
+            </div>
+            
+            <div class="particles-container" id="particles"></div>
+            
+            <div class="hero-content">
+                <h1 class="hero-title">Happy Girlfriend Day</h1>
+                <p class="hero-subtitle">You make my world so much brighter.</p>
+                <button id="btn-hero-next" class="btn-premium" style="margin-top: 40px;">
+                    <span>Open Your Gift</span>
+                    <div class="btn-glow"></div>
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- BLOOMING FLOWER SECTION -->
+    <section id="flower-section" class="flower-section hidden">
+        <div class="flower-particles-container" id="flower-particles"></div>
+        <div class="flower-container" id="flower-container">
+            <div class="flower" id="magic-flower">
+                <div class="petals-outer">
+                    <div class="petal outer-1"></div>
+                    <div class="petal outer-2"></div>
+                    <div class="petal outer-3"></div>
+                    <div class="petal outer-4"></div>
+                    <div class="petal outer-5"></div>
+                </div>
+                <div class="petals-inner">
+                    <div class="petal inner-1"></div>
+                    <div class="petal inner-2"></div>
+                    <div class="petal inner-3"></div>
+                    <div class="petal inner-4"></div>
+                    <div class="petal inner-5"></div>
+                </div>
+                <div class="flower-center"></div>
+            </div>
+            <div class="flower-instruction" id="flower-instruction">touch the flower</div>
+        </div>
+        <div class="flower-message-container">
+            <div class="flower-message hidden" id="flower-message">thank you for being part of my life.</div>
+            <button id="btn-continue-flower" class="btn-premium btn-continue hidden">
+                <span>Continue &rarr;</span>
+                <div class="btn-glow"></div>
+            </button>
+        </div>
+    </section>
+
+    <!-- MUSEUM OF HER (GALLERY) SECTION -->
+    <section id="museum-section" class="museum-section hidden">
+        <div class="museum-header">
+            <h2 class="museum-title">Museum of Her</h2>
+        </div>
+        <div class="museum-container" id="museum-container">
+            <div class="gallery-item">
+                <div class="gallery-img-wrapper">
+                    <div class="gallery-img" style="background-image: url('assets/photos/gallery01.jpg');"></div>
+                </div>
+                <div class="gallery-caption">"one smile can brighten an entire day."</div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-img-wrapper">
+                    <div class="gallery-img" style="background-image: url('assets/photos/gallery02.jpg');"></div>
+                </div>
+                <div class="gallery-caption">"some moments deserve to stay forever."</div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-img-wrapper">
+                    <div class="gallery-img" style="background-image: url('assets/photos/gallery03.jpg');"></div>
+                </div>
+                <div class="gallery-caption">"simple, but always beautiful."</div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-img-wrapper">
+                    <div class="gallery-img" style="background-image: url('assets/photos/gallery04.jpg');"></div>
+                </div>
+                <div class="gallery-caption">"one of my favorite photos."</div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-img-wrapper">
+                    <div class="gallery-img" style="background-image: url('assets/photos/gallery05.jpg');"></div>
+                </div>
+                <div class="gallery-caption">"still makes me smile."</div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-img-wrapper">
+                    <div class="gallery-img" style="background-image: url('assets/photos/gallery06.jpg');"></div>
+                </div>
+                <div class="gallery-caption">"beautiful, as always."</div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-img-wrapper">
+                    <div class="gallery-img" style="background-image: url('assets/photos/gallery07.jpg');"></div>
+                </div>
+                <div class="gallery-caption">"soft moments."</div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-img-wrapper">
+                    <div class="gallery-img" style="background-image: url('assets/photos/gallery08.jpg');"></div>
+                </div>
+                <div class="gallery-caption">"thank you for being you."</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MINI GAMES SECTION -->
+    <section id="games-section" class="games-section hidden">
+        <div class="games-header">
+            <h2 class="games-title">Play & Memories</h2>
+            <p class="games-subtitle">A little sweetness for your special day</p>
+        </div>
+
+        <div class="games-tabs">
+            <button class="tab-btn active" data-target="memory-panel">Memory Match</button>
+            <button class="tab-btn" data-target="catch-panel">Catch Hearts</button>
+        </div>
+
+        <div class="game-card-wrapper">
+            <!-- Game 1 Panel -->
+            <div id="memory-panel" class="game-panel">
+                <div class="memory-grid" id="memory-grid"></div>
+                <div class="game-win-msg" id="game-win-msg">Match the pairs to reveal memories!</div>
+            </div>
+
+            <!-- Game 2 Panel -->
+            <div id="catch-panel" class="game-panel hidden">
+                <div class="game-score-board" id="game-score">Hearts Captured: 0</div>
+                <div class="catch-hearts-container" id="catch-hearts-container"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECRET LETTER SECTION -->
+    <section id="letter-section" class="letter-section hidden">
+        <div class="envelope-wrapper" id="envelope-wrapper">
+            <div class="envelope-front">
+                <div class="envelope-seal">♥</div>
+                <p class="envelope-hint">Touch to open your letter</p>
+            </div>
+            <div class="letter-paper">
+                <div>
+                    <h3 class="letter-title">Dear You,</h3>
+                    <p class="letter-content" id="letter-content"></p>
+                </div>
+                <div class="letter-footer">— Always Yours</div>
+            </div>
+        </div>
+        <button id="btn-continue-letter" class="btn-premium btn-continue hidden" style="margin-top: 40px;">
+            <span>See Final Note &rarr;</span>
+            <div class="btn-glow"></div>
+        </button>
+    </section>
+
+    <!-- ENDING SECTION -->
+    <section id="ending-section" class="ending-section hidden">
+        <div class="ending-container" style="text-align: center; padding: 100px 20px; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+            <div class="ending-photo-frame" id="easter-egg-trigger" title="Double tap or triple tap for a secret!" style="width: 260px; height: 360px; border-radius: 20px; overflow: hidden; box-shadow: 0 25px 60px rgba(255, 182, 193, 0.4); margin-bottom: 30px; cursor: pointer; border: 2px solid rgba(255, 255, 255, 0.8);">
+                <img src="assets/photos/ending.jpg" alt="Ending Photo" style="width: 100%; height: 100%; object-fit: cover;">
+            </div>
+            <h2 style="font-family: 'Playfair Display', serif; font-size: 2.8rem; margin-bottom: 16px; color: #1a1a1a;">Happy Girlfriend Day</h2>
+            <p style="font-family: 'Inter', sans-serif; font-size: 1rem; color: #666; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 40px;">Forever & Always</p>
+            <button id="btn-replay" class="btn-premium">
+                <span>Replay Experience</span>
+                <div class="btn-glow"></div>
+            </button>
+        </div>
+    </section>
+
+    <!-- EASTER EGG MODAL -->
+    <div id="easter-egg-modal" class="modal-overlay">
+        <div class="modal-card">
+            <img src="assets/photos/easter-egg.jpg" alt="Easter Egg Photo" class="modal-img">
+            <h3 class="modal-title">Secret Easter Egg 🌸</h3>
+            <p class="modal-desc">You unlocked the hidden memory! Thank you for making every day extra special.</p>
+            <button id="close-modal-btn" class="close-modal-btn">Close Memory</button>
+        </div>
+    </div>
+
+    <!-- AUDIO AUDIO FALLBACK -->
+    <audio id="bg-music" src="assets/music/bg.mp3" loop></audio>
+
+    <!-- SCRIPTS -->
+    <script src="js/music.js"></script>
+    <script src="js/particle.js"></script>
+    <script src="js/intro.js"></script>
+    <script src="js/flower.js"></script>
+    <script src="js/gallery.js"></script>
+    <script src="js/games.js"></script>
+    <script src="js/letter.js"></script>
+    <script src="js/ending.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
